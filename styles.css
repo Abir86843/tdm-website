@@ -40,12 +40,10 @@
   /* Surfaces */
   --bg: #0b1015;
   --bg-deep: #080c11;
-  --sidebar: #0c1218;
   --panel: #101821;
   --panel-2: #141e28;
   --raised: #1a2632;
   --track: #1d2a36;
-  --input: #0d151d;
   --line: #21303d;
   --line-soft: #18232d;
   --line-strong: #304353;
@@ -61,19 +59,16 @@
   --accent-hover: #ff8d3c;
   --accent-text: #ff9d57;
   --accent-soft: rgba(255, 122, 31, 0.12);
-  --accent-glow: rgba(255, 122, 31, 0.35);
   --on-accent: #1c0d02;
   --cyan: #5ec8e5;
   --cyan-soft: rgba(94, 200, 229, 0.12);
   --success: #4fd18b;
   --warning: #ffc552;
-  --danger: #ff6470;
 
   /* Layout */
   --container: 1200px;
   --gutter: clamp(20px, 4vw, 40px);
   --header-h: 72px;
-  --radius-sm: 10px;
   --radius: 16px;
   --radius-lg: 22px;
   --section-pad: clamp(72px, 10vw, 132px);
@@ -171,18 +166,6 @@ samp {
   color: var(--on-accent);
 }
 
-.visually-hidden {
-  position: absolute !important;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
-}
-
 .skip-link {
   position: absolute;
   top: -100px;
@@ -197,6 +180,11 @@ samp {
 
 .skip-link:focus {
   top: 12px;
+}
+
+/* <main tabindex="-1"> is a landing target for the skip link, not a control, so it draws no ring. */
+#main:focus {
+  outline: none;
 }
 
 /* ==========================================================================
@@ -576,7 +564,7 @@ body {
 }
 
 .hero h1 {
-  font-size: clamp(2.3rem, 7.6vw, 3.3rem);
+  font-size: clamp(2.75rem, 6.4vw, 5.6rem);
   font-weight: 800;
   line-height: 1.02;
   letter-spacing: -0.04em;
@@ -1243,9 +1231,10 @@ body {
   }
 }
 
+/* Two-column hero: cap the headline so the accent line stays on one line beside the app shot. */
 @media (min-width: 920px) {
   .hero h1 {
-    font-size: clamp(2.4rem, 4.6vw, 4.4rem);
+    font-size: clamp(2.75rem, 4.8vw, 4.85rem);
   }
 }
 
@@ -1254,28 +1243,29 @@ body {
     margin-left: auto;
   }
 
-  .nav-toggle {
+  /* The toggle only works with JavaScript; without it the links are laid out inline below. */
+  .js .nav-toggle {
     display: inline-flex;
   }
 
-  .site-header.nav-open {
+  .js .site-header.nav-open {
     background: rgba(9, 13, 18, 0.97);
     border-bottom-color: var(--line-soft);
   }
 
-  .site-header.nav-open .nav-toggle-open {
+  .js .site-header.nav-open .nav-toggle-open {
     display: none;
   }
 
-  .site-header.nav-open .nav-toggle-close {
+  .js .site-header.nav-open .nav-toggle-close {
     display: block;
   }
 
-  .primary-nav {
+  .js .primary-nav {
     display: none;
   }
 
-  .site-header.nav-open .primary-nav {
+  .js .site-header.nav-open .primary-nav {
     position: absolute;
     top: 100%;
     right: 0;
@@ -1293,7 +1283,7 @@ body {
     box-shadow: 0 28px 50px -22px rgba(0, 0, 0, 0.9);
   }
 
-  .site-header.nav-open .primary-nav a {
+  .js .site-header.nav-open .primary-nav a {
     padding: 13px 10px;
     border-bottom: 1px solid var(--line-soft);
     border-radius: 0;
@@ -1301,8 +1291,31 @@ body {
     color: var(--text);
   }
 
-  .site-header.nav-open .primary-nav a:last-child {
+  .js .site-header.nav-open .primary-nav a:last-child {
     border-bottom: 0;
+  }
+
+  html:not(.js) .site-header {
+    height: auto;
+  }
+
+  html:not(.js) .header-inner {
+    flex-wrap: wrap;
+    row-gap: 6px;
+    padding-block: 10px;
+  }
+
+  html:not(.js) .primary-nav {
+    flex: 1 0 100%;
+    flex-wrap: wrap;
+    gap: 2px 14px;
+    order: 4;
+    margin: 0;
+  }
+
+  html:not(.js) .primary-nav a {
+    padding: 6px 0;
+    font-size: 0.9rem;
   }
 
   .hero-inner {
@@ -1474,6 +1487,19 @@ body {
   .nav-toggle {
     width: 40px;
     height: 40px;
+  }
+}
+
+/* Narrow phones: tighten the separators so all three release facts share one row. */
+@media (max-width: 400px) {
+  .hero-meta {
+    font-size: 0.66rem;
+  }
+
+  .hero-meta li + li::before {
+    width: 3px;
+    height: 3px;
+    margin-inline: 7px;
   }
 }
 
