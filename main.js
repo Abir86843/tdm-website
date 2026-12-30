@@ -248,3 +248,9 @@ for (const button of document.querySelectorAll('button[data-copy]')) {
     setCopyFeedback(button, { copied, name, hashElement })
   })
 }
+
+// ---------------------------------------------------------------------------
+// Footer year (the HTML keeps a static 2026 fallback for no-JS readers)
+// ---------------------------------------------------------------------------
+const yearNode = document.getElementById('year')
+if (yearNode) yearNode.textContent = String(new Date().getFullYear())
