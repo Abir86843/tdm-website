@@ -54,7 +54,7 @@
   --text: #eef3f7;
   --text-2: #cbd6e0;
   --muted: #8a9bac;
-  --faint: #647587;
+  --faint: #7f91a3;
 
   /* Signal colors */
   --accent: #ff7a1f;
@@ -345,6 +345,7 @@ body {
   align-items: center;
   gap: 11px;
   flex: none;
+  order: 1;
   border-radius: 10px;
 }
 
@@ -382,6 +383,7 @@ body {
   display: flex;
   align-items: center;
   gap: clamp(2px, 0.7vw, 10px);
+  order: 2;
   margin-inline: auto;
 }
 
@@ -405,6 +407,7 @@ body {
   align-items: center;
   gap: 9px;
   flex: none;
+  order: 3;
 }
 
 .icon-btn {
