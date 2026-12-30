@@ -38,6 +38,8 @@
     <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
     <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5"/><path d="M6 8h12v3a6 6 0 0 1-12 0V8Z"/><path d="M12 17v4"/></symbol>
+    <symbol id="i-maximize" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 3 20h18L12 4Z"/><path d="M12 10v4"/><circle cx="12" cy="16.8" r=".7" fill="currentColor" stroke="none"/></symbol>
   </svg>
 
   <header class="site-header" id="site-header">
@@ -233,6 +235,256 @@
         </div>
       </div>
     </section>
+    <!-- 02 — How it works -->
+    <section class="section engine" id="engine" aria-labelledby="engine-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="section-head-main">
+            <p class="section-index"><span class="section-index-num">02</span> — UNDER THE HOOD</p>
+            <h2 id="engine-title">Split. Verify. Land.</h2>
+          </div>
+          <p class="section-lead">A download is just a plan until every byte is on disk. Here is what TDM does between the click and the finished file.</p>
+        </div>
+
+        <div class="engine-panel" data-reveal>
+          <ol class="engine-steps">
+            <li class="engine-step">
+              <span class="step-num" aria-hidden="true">01</span>
+              <div class="engine-step-body">
+                <h3>Split</h3>
+                <p>Resumable files are cut into up to 32 byte-range segments. Small files use fewer lanes automatically.</p>
+              </div>
+            </li>
+            <li class="engine-step">
+              <span class="step-num" aria-hidden="true">02</span>
+              <div class="engine-step-body">
+                <h3>Verify</h3>
+                <p>Every lane resumes with ETag / Last-Modified and If-Range. If the remote file changed, TDM stops instead of stitching mismatched bytes.</p>
+              </div>
+            </li>
+            <li class="engine-step">
+              <span class="step-num" aria-hidden="true">03</span>
+              <div class="engine-step-body">
+                <h3>Land</h3>
+                <p>Lanes write positionally into the final file. Single-stream servers fall back to one connection with a clear warning.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="engine-visual">
+            <div class="engine-visual-head">
+              <span class="engine-chip"><span class="engine-status-dot" aria-hidden="true"></span>Resume · byte ranges</span>
+              <span class="engine-file">Aurora_Documentary_4K.mp4</span>
+            </div>
+            <div class="engine-lanes">
+              <div class="engine-lane">
+                <span class="engine-lane-id">L1</span>
+                <span class="lane-track"><span class="lane lane--done" style="--fill: 100%"></span></span>
+                <span class="engine-lane-state engine-lane-state--done">sealed</span>
+              </div>
+              <div class="engine-lane">
+                <span class="engine-lane-id">L2</span>
+                <span class="lane-track"><span class="lane lane--done" style="--fill: 100%"></span></span>
+                <span class="engine-lane-state engine-lane-state--done">sealed</span>
+              </div>
+              <div class="engine-lane">
+                <span class="engine-lane-id">L3</span>
+                <span class="lane-track"><span class="lane lane--active" style="--fill: 82%"></span></span>
+                <span class="engine-lane-state">resumed</span>
+              </div>
+              <div class="engine-lane">
+                <span class="engine-lane-id">L4</span>
+                <span class="lane-track"><span class="lane lane--active" style="--fill: 64%"></span></span>
+                <span class="engine-lane-state">active</span>
+              </div>
+              <div class="engine-lane">
+                <span class="engine-lane-id">L5</span>
+                <span class="lane-track"><span class="lane lane--active" style="--fill: 91%"></span></span>
+                <span class="engine-lane-state">active</span>
+              </div>
+              <div class="engine-lane">
+                <span class="engine-lane-id">L6</span>
+                <span class="lane-track"><span class="lane lane--active" style="--fill: 58%"></span></span>
+                <span class="engine-lane-state">active</span>
+              </div>
+              <div class="engine-lane">
+                <span class="engine-lane-id">L7</span>
+                <span class="lane-track"><span class="lane lane--active" style="--fill: 74%"></span></span>
+                <span class="engine-lane-state">active</span>
+              </div>
+              <div class="engine-lane">
+                <span class="engine-lane-id">L8</span>
+                <span class="lane-track"><span class="lane lane--active" style="--fill: 47%"></span></span>
+                <span class="engine-lane-state">active</span>
+              </div>
+            </div>
+            <div class="engine-telemetry">
+              <p><span class="telemetry-key">Range:</span> bytes=0-15728639</p>
+              <p><span class="telemetry-key telemetry-key--cyan">If-Range:</span> "v1"</p>
+            </div>
+            <p class="engine-status"><span class="engine-status-dot" aria-hidden="true"></span>6 lanes active · resumed safely</p>
+            <p class="engine-footnote">Single-stream fallback for servers without byte ranges.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 — Screenshots -->
+    <section class="section screenshots" id="screenshots" aria-labelledby="screenshots-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="section-head-main">
+            <p class="section-index"><span class="section-index-num">03</span> — SCREENSHOTS</p>
+            <h2 id="screenshots-title">The whole download, in view.</h2>
+          </div>
+          <p class="section-lead">Real captures from TDM 1.0.0 on Windows: the main list, per-lane details, the Add downloads probe, browser integration settings, and the light theme. Select any shot to enlarge it.</p>
+        </div>
+
+        <div class="gallery" data-reveal>
+          <figure class="shot-card shot-card--lead">
+            <button class="shot-trigger" type="button" data-shot="assets/shots/app-main-dark.webp" data-caption="Main window, dark theme — completed files, two active transfers and the live speed chart." aria-label="Enlarge screenshot: main window in dark theme">
+              <img src="./assets/shots/app-main-dark.webp" loading="lazy" width="1440" height="789" alt="TDM main window in dark theme showing the speed deck, active multi-connection transfers, a queued file and completed downloads.">
+              <span class="shot-expand" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-maximize"></use></svg></span>
+            </button>
+            <figcaption><span class="shot-label">01</span> Main window · dark theme</figcaption>
+          </figure>
+
+          <figure class="shot-card">
+            <button class="shot-trigger" type="button" data-shot="assets/shots/app-details.webp" data-caption="Download details — every lane, its byte range and the current status at a glance." aria-label="Enlarge screenshot: download details drawer">
+              <img src="./assets/shots/app-details.webp" loading="lazy" width="1440" height="789" alt="TDM details drawer open on an active download, listing each lane, its byte range and progress.">
+              <span class="shot-expand" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-maximize"></use></svg></span>
+            </button>
+            <figcaption><span class="shot-label">02</span> Download details · per-lane view</figcaption>
+          </figure>
+
+          <figure class="shot-card">
+            <button class="shot-trigger" type="button" data-shot="assets/shots/app-add.webp" data-caption="Add downloads — paste a link, read the probe result, and choose the folder and file name." aria-label="Enlarge screenshot: Add downloads modal">
+              <img src="./assets/shots/app-add.webp" loading="lazy" width="1440" height="789" alt="TDM Add downloads modal with a probed URL showing file name, size, resumable status and destination folder.">
+              <span class="shot-expand" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-maximize"></use></svg></span>
+            </button>
+            <figcaption><span class="shot-label">03</span> Add downloads · URL probe</figcaption>
+          </figure>
+
+          <figure class="shot-card">
+            <button class="shot-trigger" type="button" data-shot="assets/shots/app-settings.webp" data-caption="Settings → Browser integration — the bridge port and token that connect the Chrome and Edge extension." aria-label="Enlarge screenshot: Settings, Browser integration">
+              <img src="./assets/shots/app-settings.webp" loading="lazy" width="1440" height="789" alt="TDM Settings on the Browser integration tab, showing the local bridge address, port and bearer token controls.">
+              <span class="shot-expand" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-maximize"></use></svg></span>
+            </button>
+            <figcaption><span class="shot-label">04</span> Settings · browser integration</figcaption>
+          </figure>
+
+          <figure class="shot-card">
+            <button class="shot-trigger" type="button" data-shot="assets/shots/app-main-light.webp" data-caption="Main window, light theme — the same workspace in a bright finish." aria-label="Enlarge screenshot: main window in light theme">
+              <img src="./assets/shots/app-main-light.webp" loading="lazy" width="1440" height="789" alt="TDM main window in light theme with the completed, active and queued transfers shown on a bright background.">
+              <span class="shot-expand" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-maximize"></use></svg></span>
+            </button>
+            <figcaption><span class="shot-label">05</span> Main window · light theme</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 — Download -->
+    <section class="section download" id="download" aria-labelledby="download-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="section-head-main">
+            <p class="section-index"><span class="section-index-num">04</span> — DOWNLOAD</p>
+            <h2 id="download-title">Pick it up and go.</h2>
+          </div>
+          <p class="section-lead">One file, no account, no bundleware. Grab the installer for everyday use or the portable build for a USB stick. Both are built from the same TDM 1.0.0 source.</p>
+        </div>
+
+        <div class="dl-grid" data-reveal>
+          <article class="dl-card is-primary">
+            <div class="dl-card-head">
+              <span class="dl-badge">RECOMMENDED</span>
+              <span class="dl-os" aria-hidden="true"><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="#i-windows"></use></svg></span>
+            </div>
+            <h3>TDM Setup</h3>
+            <p class="dl-version">v1.0.0 · Windows 10/11 x64</p>
+            <p class="dl-size">122.3 MB</p>
+            <p class="dl-desc">Installs for your user, lets you choose the folder, and creates Desktop and Start Menu shortcuts.</p>
+            <a class="btn btn-primary btn-lg dl-btn" data-download="setup" download href="https://github.com/{{GITHUB_OWNER}}/tdm-website/releases/download/v1.0.0/TDM-Setup-1.0.0.exe">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"></use></svg>
+              <span>Download Setup .exe</span>
+            </a>
+            <p class="dl-file">TDM-Setup-1.0.0.exe · 122,335,714 bytes</p>
+          </article>
+
+          <article class="dl-card">
+            <div class="dl-card-head">
+              <span class="dl-tag">PORTABLE</span>
+              <span class="dl-os" aria-hidden="true"><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="#i-windows"></use></svg></span>
+            </div>
+            <h3>TDM Portable</h3>
+            <p class="dl-version">v1.0.0 · Windows 10/11 x64</p>
+            <p class="dl-size">111.3 MB</p>
+            <p class="dl-desc">One file. Unpacks to a temp folder, runs without installing, and cleans up after itself.</p>
+            <a class="btn btn-secondary btn-lg dl-btn" data-download="portable" download href="https://github.com/{{GITHUB_OWNER}}/tdm-website/releases/download/v1.0.0/TDM-Portable-1.0.0.exe">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"></use></svg>
+              <span>Download Portable .exe</span>
+            </a>
+            <p class="dl-file">TDM-Portable-1.0.0.exe · 111,275,206 bytes</p>
+          </article>
+        </div>
+
+        <ul class="dl-meta" data-reveal>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Windows 10/11 (x64)</li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>No account required</li>
+          <li class="dl-meta-warn"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg>Unsigned build — SmartScreen may ask you to confirm</li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>MIT License</li>
+        </ul>
+
+        <details class="verify">
+          <summary>
+            <span>Verify your download (SHA-256)</span>
+            <svg class="icon verify-chevron" aria-hidden="true" focusable="false"><use href="#i-chevron"></use></svg>
+          </summary>
+          <div class="verify-body">
+            <div class="hash-row">
+              <div class="hash-main">
+                <span class="hash-file">TDM-Setup-1.0.0.exe</span>
+                <code class="hash-value">3891ea1fd11a1f6690df6daa3f09e75a9cd5af36694ba6c080926614f537dd32</code>
+              </div>
+              <button class="copy-btn" type="button" data-copy="3891ea1fd11a1f6690df6daa3f09e75a9cd5af36694ba6c080926614f537dd32" data-name="Setup" aria-label="Copy Setup SHA-256">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <div class="hash-row">
+              <div class="hash-main">
+                <span class="hash-file">TDM-Portable-1.0.0.exe</span>
+                <code class="hash-value">ff408c4af323573ace0e9b09cad5843514c32ffa7d3a249ca0671b6b953eb575</code>
+              </div>
+              <button class="copy-btn" type="button" data-copy="ff408c4af323573ace0e9b09cad5843514c32ffa7d3a249ca0671b6b953eb575" data-name="Portable" aria-label="Copy Portable SHA-256">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+          </div>
+        </details>
+        <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+
+        <div class="dl-foot" data-reveal>
+          <a class="text-link" href="https://github.com/{{GITHUB_OWNER}}/tdm-website/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">
+            All releases on GitHub
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg>
+          </a>
+          <span class="dl-foot-note">SmartScreen prompt? Choose More info → Run anyway.</span>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Screenshot viewer">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" type="button" aria-label="Close screenshot viewer">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg>
+      </button>
+      <img id="lightbox-img" src="./assets/shots/app-main-dark.webp" width="1440" height="789" alt="TDM main window in dark theme">
+      <p class="lightbox-caption" id="lightbox-caption">Main window, dark theme — completed files, two active transfers and the live speed chart.</p>
+    </div>
+  </dialog>
 </body>
 </html>
