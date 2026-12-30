@@ -4,14 +4,235 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TDM — Free Download Manager for Windows | Turbo Download Manager</title>
-  <meta name="description" content="TDM is a free, open-source download manager for Windows with multi-connection downloads, safe resume, and browser handoff. No ads or telemetry.">
+  <meta name="description" content="TDM is a free, open-source, multi-connection download manager for Windows with safe resume, queue scheduling, and browser handoff. No ads or telemetry.">
+  <meta name="theme-color" content="#0b1015">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="./assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./main.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Inline icon sprite: hand-drawn strokes, no icon font or external assets. -->
+  <svg class="svg-sprite" width="0" height="0" style="display:none" aria-hidden="true" focusable="false">
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.5 2.5 5 13.8h5.6L9.8 21.5 18.5 10h-5.6l.6-7.5Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.75 8.5v7M14.25 8.5v7"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3Z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.5 16.5a8.5 8.5 0 1 1 15 0"/><path d="m12 13.5 4-4"/><circle cx="12" cy="14" r="1.3" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 6-2.5 7-2.5 7h17S18 14 18 8Z"/><path d="M10 19a2.2 2.2 0 0 0 4 0"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.4 2.9 7.9 7 9.5 4.1-1.6 7-5.1 7-9.5V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.2 10"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v11"/><path d="m7.5 10 4.5 4.5L16.5 10"/><path d="M4.5 19.5h15"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4.5v15"/><path d="m6 13.5 6 6 6-6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4.5 12h15"/><path d="m13.5 6 6 6-6 6"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.5 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+    <symbol id="i-windows" viewBox="0 0 24 24"><path d="M4 5.6 11 4.5v7H4V5.6ZM13 4.2 20 3v8.5h-7V4.2ZM4 13.5h7v6L4 18.4v-4.9ZM13 13.5h7V21l-7-1.2v-6.3Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5"/><path d="M6 8h12v3a6 6 0 0 1-12 0V8Z"/><path d="M12 17v4"/></symbol>
+  </svg>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="TDM — Turbo Download Manager">
+        <img class="brand-icon" src="./assets/icon-512.png" width="512" height="512" alt="TDM app icon">
+        <span class="brand-text">
+          <span class="brand-name">TDM</span>
+          <span class="brand-sub">Turbo Download Manager</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#engine">How it works</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#download">Download</a>
+        <a href="#extension">Extension</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="icon-btn header-github" href="https://github.com/{{GITHUB_OWNER}}/tdm-website" target="_blank" rel="noopener noreferrer" aria-label="TDM on GitHub">
+          <svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg>
+        </a>
+        <a class="btn btn-primary header-cta" href="#download">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"></use></svg>
+          <span>Download</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+          <svg class="icon nav-toggle-open" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg>
+          <svg class="icon nav-toggle-close" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
   <main id="main">
-    <h1>Every byte, at full throttle.</h1>
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-backdrop" aria-hidden="true">
+        <span class="hero-glow hero-glow--orange"></span>
+        <span class="hero-glow hero-glow--cyan"></span>
+        <span class="hero-grid"></span>
+        <span class="hero-noise"></span>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>FREE · OPEN SOURCE · WINDOWS</p>
+          <h1 id="hero-title">Every byte,<br><span class="accent">at full throttle.</span></h1>
+          <p class="hero-lead">TDM splits files across parallel connections, resumes them safely after any interruption, and takes over downloads from Chrome or Edge. No ads, no accounts, no telemetry — just speed you can watch.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#download">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"></use></svg>
+              Download for Windows
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#engine">
+              See how it works
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-down"></use></svg>
+            </a>
+          </div>
+          <ul class="hero-meta" aria-label="Release facts">
+            <li>v1.0.0</li>
+            <li>Windows 10/11 · x64</li>
+            <li>122.3 MB installer</li>
+          </ul>
+        </div>
+
+        <figure class="hero-stage">
+          <div class="stage-glow" aria-hidden="true"></div>
+          <div class="stage-frame">
+            <img src="./assets/shots/app-main-dark.webp" width="1440" height="789" alt="TDM main window in dark theme showing completed downloads, two active multi-connection transfers with per-lane progress, and the live speed chart." fetchpriority="high" decoding="async">
+            <div class="transfer-widget" aria-hidden="true">
+              <div class="transfer-top">
+                <span class="transfer-dot"></span>
+                <span class="transfer-speed">7.4 MB/s</span>
+                <span class="transfer-label">8 lanes</span>
+              </div>
+              <div class="transfer-lanes">
+                <span class="lane"></span>
+                <span class="lane"></span>
+                <span class="lane"></span>
+                <span class="lane"></span>
+                <span class="lane"></span>
+                <span class="lane"></span>
+                <span class="lane"></span>
+                <span class="lane"></span>
+              </div>
+            </div>
+          </div>
+          <figcaption class="stage-caption">Actual capture · TDM 1.0.0 · dark theme</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="proof-strip" aria-label="TDM at a glance">
+      <div class="container">
+        <ul class="proof-grid">
+          <li class="proof-item">
+            <span class="proof-value">32</span>
+            <span class="proof-label">parallel lanes per file</span>
+          </li>
+          <li class="proof-item">
+            <span class="proof-value">1–10</span>
+            <span class="proof-label">concurrent downloads</span>
+          </li>
+          <li class="proof-item">
+            <span class="proof-value">0</span>
+            <span class="proof-label">ads · 0 accounts · 0 telemetry</span>
+          </li>
+          <li class="proof-item">
+            <span class="proof-value">MIT</span>
+            <span class="proof-label">licensed · free forever</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section features" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="section-head-main">
+            <p class="section-index"><span class="section-index-num">01</span> — FEATURES</p>
+            <h2 id="features-title">Built for the way the internet actually behaves.</h2>
+          </div>
+          <p class="section-lead">Downloads stall, servers change their minds, and browsers give up too early. TDM is built to finish the file anyway — with the controls you expect and none of the nag screens.</p>
+        </div>
+
+        <div class="bento">
+          <article class="feature-card feature-card--lead" data-reveal>
+            <div class="feature-copy">
+              <span class="feature-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bolt"></use></svg></span>
+              <h3>Multi-connection engine</h3>
+              <p>Up to 32 parallel byte-range segments pull a single file at once, and small files automatically use fewer lanes so nothing is wasted.</p>
+            </div>
+            <div class="lead-visual" aria-hidden="true">
+              <div class="lead-visual-head"><span>Parallel lanes</span><span class="lead-visual-live">8 active</span></div>
+              <div class="mini-lanes">
+                <span class="mini-lane" style="--fill: 94%"></span>
+                <span class="mini-lane" style="--fill: 71%"></span>
+                <span class="mini-lane" style="--fill: 88%"></span>
+                <span class="mini-lane" style="--fill: 57%"></span>
+                <span class="mini-lane" style="--fill: 97%"></span>
+                <span class="mini-lane" style="--fill: 66%"></span>
+                <span class="mini-lane" style="--fill: 82%"></span>
+                <span class="mini-lane" style="--fill: 49%"></span>
+              </div>
+              <div class="lead-visual-foot"><span>1 file</span><span>8 byte ranges</span><span class="lead-visual-speed">7.4 MB/s</span></div>
+            </div>
+          </article>
+
+          <article class="feature-card feature-card--wide" data-reveal>
+            <span class="feature-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pause"></use></svg></span>
+            <h3>Pause and resume that hold up</h3>
+            <p>Every lane writes its progress positionally and persists it. On resume, ETag / Last-Modified and If-Range check the remote file before a single byte continues.</p>
+          </article>
+
+          <article class="feature-card feature-card--third" data-reveal>
+            <span class="feature-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-globe"></use></svg></span>
+            <h3>Browser handoff</h3>
+            <p>The Chrome and Edge extension hands links to TDM with their cookies, referer, and user agent. If TDM is closed, the browser smoothly keeps the download.</p>
+          </article>
+
+          <article class="feature-card feature-card--third feature-card--cyan" data-reveal>
+            <span class="feature-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-layers"></use></svg></span>
+            <h3>Queue and scheduler</h3>
+            <p>Run 1–10 downloads at once. A daily schedule window — including overnight — starts and pauses the queue on time, even across midnight.</p>
+          </article>
+
+          <article class="feature-card feature-card--third feature-card--cyan" data-reveal>
+            <span class="feature-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-gauge"></use></svg></span>
+            <h3>Speed limit</h3>
+            <p>Set one global cap in KB/s or pick a quick preset, so big downloads leave enough bandwidth for calls, video, and work.</p>
+          </article>
+
+          <article class="feature-card feature-card--wide" data-reveal>
+            <span class="feature-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file"></use></svg></span>
+            <h3>Smart file handling</h3>
+            <p>Keeps server file names or takes your own, builds nested folders, never overwrites — <code>report (1).pdf</code> — and sorts files into categories.</p>
+          </article>
+
+          <article class="feature-card feature-card--narrow" data-reveal>
+            <span class="feature-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell"></use></svg></span>
+            <h3>Tray, clipboard and notifications</h3>
+            <p>Transfers keep running from the system tray, copied links can be caught automatically, and a quiet notification tells you when a file lands.</p>
+          </article>
+
+          <article class="feature-card feature-card--third feature-card--cyan" data-reveal>
+            <span class="feature-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg></span>
+            <h3>Private by design</h3>
+            <p>The browser bridge listens on loopback only and requires a bearer token. No telemetry, no accounts, no ads — your download list never leaves your PC.</p>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
 </body>
 </html>
