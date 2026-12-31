@@ -1,0 +1,23 @@
+# TDM — Turbo Download Manager
+# https://abir86843.github.io/tdm-website/
+
+User-agent: *
+Allow: /
+
+# Search crawlers, including AI search surfaces
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://abir86843.github.io/tdm-website/sitemap.xml

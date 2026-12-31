@@ -3,34 +3,153 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TDM — Free Download Manager for Windows | Turbo Download Manager</title>
-  <meta name="description" content="TDM is a free, open-source, multi-connection download manager for Windows with safe resume, queue scheduling, and browser handoff. No ads or telemetry.">
+  <title>TDM — Free Download Manager for Windows | IDM Alternative</title>
+  <meta name="description" content="TDM is a free, open-source IDM alternative and download manager for Windows with 32-connection downloads, safe resume, and browser handoff. No ads or telemetry.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="TDM Contributors">
+  <meta name="application-name" content="TDM">
   <meta name="theme-color" content="#0b1015">
   <meta name="color-scheme" content="dark">
   <!-- Google Search Console ownership verification -->
   <meta name="google-site-verification" content="n6qUfc7BNZ9LRM1dBvXgbM46zSeVZs-MB3_9rtwwQoc" />
   <link rel="canonical" href="https://abir86843.github.io/tdm-website/">
+  <link rel="sitemap" type="application/xml" href="https://abir86843.github.io/tdm-website/sitemap.xml">
 
   <!-- Open Graph / Twitter: links point at the published GitHub repository and Pages site. -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TDM">
-  <meta property="og:title" content="TDM — Every byte, at full throttle.">
-  <meta property="og:description" content="Free, open-source download manager for Windows: up to 32 parallel connections, safe resume, queue scheduling, and Chrome/Edge handoff. No ads or telemetry.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="TDM — Free Download Manager for Windows (IDM Alternative)">
+  <meta property="og:description" content="Free, open-source IDM alternative and download manager for Windows: up to 32 parallel connections, safe resume, queue scheduling, and Chrome/Edge handoff. No ads or telemetry.">
   <meta property="og:url" content="https://abir86843.github.io/tdm-website/">
   <meta property="og:image" content="https://abir86843.github.io/tdm-website/assets/og-image.png">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="TDM — Turbo Download Manager: Every byte, at full throttle.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="TDM — Every byte, at full throttle.">
+  <meta name="twitter:title" content="TDM — Free Download Manager for Windows (IDM Alternative)">
   <meta name="twitter:description" content="Free, open-source download manager for Windows with multi-connection downloads, safe resume, and browser handoff. No ads, accounts, or telemetry.">
   <meta name="twitter:image" content="https://abir86843.github.io/tdm-website/assets/og-image.png">
+  <meta name="twitter:image:alt" content="TDM — Turbo Download Manager: Every byte, at full throttle.">
 
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
   <link rel="icon" href="./assets/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="manifest" href="./site.webmanifest">
+  <link rel="preload" as="image" href="./assets/shots/app-main-dark.webp" type="image/webp" fetchpriority="high">
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./main.js"></script>
+
+  <!-- Structured data: software application, website, publisher, and page. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://abir86843.github.io/tdm-website/#organization",
+        "name": "TDM Contributors",
+        "url": "https://github.com/Abir86843/tdm-website",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://abir86843.github.io/tdm-website/assets/icon-512.png",
+          "width": 512,
+          "height": 512
+        },
+        "sameAs": [
+          "https://github.com/Abir86843/tdm-website"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://abir86843.github.io/tdm-website/#website",
+        "url": "https://abir86843.github.io/tdm-website/",
+        "name": "TDM — Turbo Download Manager",
+        "alternateName": [
+          "TDM",
+          "Turbo Download Manager"
+        ],
+        "description": "TDM is a free, open-source IDM alternative and download manager for Windows with 32-connection downloads, safe resume, and browser handoff. No ads or telemetry.",
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "https://abir86843.github.io/tdm-website/#organization"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://abir86843.github.io/tdm-website/#software",
+        "name": "TDM — Turbo Download Manager",
+        "alternateName": [
+          "TDM",
+          "Turbo Download Manager"
+        ],
+        "url": "https://abir86843.github.io/tdm-website/",
+        "description": "Free, open-source Internet Download Manager (IDM) alternative for Windows 10 and 11 with up to 32 parallel connections per file, verified pause and resume, a queue scheduler, and Chrome/Edge browser handoff.",
+        "applicationCategory": "UtilitiesApplication",
+        "applicationSubCategory": "Download Manager",
+        "operatingSystem": "Windows 10, Windows 11",
+        "softwareVersion": "1.0.0",
+        "softwareRequirements": "64-bit Windows 10 or Windows 11",
+        "fileSize": "122.3 MB",
+        "dateModified": "2026-12-31",
+        "downloadUrl": "https://github.com/Abir86843/tdm-website/releases/download/v1.0.0/TDM-Setup-1.0.0.exe",
+        "installUrl": "https://github.com/Abir86843/tdm-website/releases/tag/v1.0.0",
+        "license": "https://github.com/Abir86843/tdm-website/blob/main/LICENSE",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        },
+        "publisher": {
+          "@id": "https://abir86843.github.io/tdm-website/#organization"
+        },
+        "sameAs": [
+          "https://github.com/Abir86843/tdm-website"
+        ],
+        "screenshot": [
+          "https://abir86843.github.io/tdm-website/assets/shots/app-main-dark.webp",
+          "https://abir86843.github.io/tdm-website/assets/shots/app-details.webp",
+          "https://abir86843.github.io/tdm-website/assets/shots/app-add.webp",
+          "https://abir86843.github.io/tdm-website/assets/shots/app-settings.webp",
+          "https://abir86843.github.io/tdm-website/assets/shots/app-main-light.webp"
+        ],
+        "featureList": [
+          "Up to 32 parallel connections per file",
+          "Pause and resume with ETag / Last-Modified and If-Range verification",
+          "Chrome and Edge browser extension handoff",
+          "Queue scheduler for 1-10 concurrent downloads",
+          "Global speed limit in KB/s",
+          "Portable build with no installation",
+          "No ads, accounts, or telemetry"
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://abir86843.github.io/tdm-website/#webpage",
+        "url": "https://abir86843.github.io/tdm-website/",
+        "name": "TDM — Free Download Manager for Windows | IDM Alternative",
+        "description": "TDM is a free, open-source IDM alternative and download manager for Windows with 32-connection downloads, safe resume, and browser handoff. No ads or telemetry.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@id": "https://abir86843.github.io/tdm-website/#website"
+        },
+        "about": {
+          "@id": "https://abir86843.github.io/tdm-website/#software"
+        },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://abir86843.github.io/tdm-website/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        },
+        "dateModified": "2026-12-31"
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -108,7 +227,7 @@
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>FREE · OPEN SOURCE · WINDOWS</p>
           <h1 id="hero-title">Every byte,<br><span class="accent">at full throttle.</span></h1>
-          <p class="hero-lead">TDM splits files across parallel connections, resumes them safely after any interruption, and takes over downloads from Chrome or Edge. No ads, no accounts, no telemetry — just speed you can watch.</p>
+          <p class="hero-lead">TDM is a free, open-source download manager for Windows and a fast Internet Download Manager (IDM) alternative. It splits files across parallel connections, resumes them safely after any interruption, and takes over downloads from Chrome or Edge. No ads, no accounts, no telemetry — just speed you can watch.</p>
           <div class="hero-actions">
             <a class="btn btn-primary btn-lg" href="#download">
               <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"></use></svg>
@@ -253,6 +372,35 @@
         </div>
       </div>
     </section>
+
+    <!-- Free Internet Download Manager (IDM) alternative -->
+    <section class="section alternative" id="idm-alternative" aria-labelledby="alternative-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="section-head-main">
+            <p class="section-index">IDM ALTERNATIVE</p>
+            <h2 id="alternative-title">A free, open-source Internet Download Manager alternative.</h2>
+          </div>
+          <p class="section-lead">TDM does the core job of a Windows download manager — parallel downloads, safe resume, scheduling, and browser handoff — without a license key, ads, or a closed codebase.</p>
+        </div>
+
+        <div class="alternative-panel" data-reveal>
+          <div class="alternative-copy">
+            <p><strong>TDM is a free, open-source alternative to Internet Download Manager (IDM) for Windows 10 and Windows 11.</strong> Like IDM, it speeds up downloads by splitting a file across multiple parallel connections and integrates with Chrome and Edge to take over downloads from the browser. TDM adds a daily download scheduler, a global speed limit, a portable build, and an MIT license — with no ads, accounts, or telemetry.</p>
+            <p>It is a focused HTTP(S) download manager rather than a full IDM replacement: DRM-protected streams, HLS/DASH playlists, and torrents are not supported. TDM 1.0.0 ships as a 122.3 MB installer for 64-bit Windows, alongside a 111.3 MB portable build from the same source.</p>
+          </div>
+          <ul class="alternative-facts" aria-label="TDM at a glance">
+            <li><span class="alternative-fact-label">Price</span><span class="alternative-fact-value">$0 · MIT License</span></li>
+            <li><span class="alternative-fact-label">Platform</span><span class="alternative-fact-value">Windows 10/11 · x64</span></li>
+            <li><span class="alternative-fact-label">Speed</span><span class="alternative-fact-value">Up to 32 lanes per file</span></li>
+            <li><span class="alternative-fact-label">Browser</span><span class="alternative-fact-value">Chrome &amp; Edge extension</span></li>
+            <li><span class="alternative-fact-label">Privacy</span><span class="alternative-fact-value">0 ads · 0 telemetry</span></li>
+            <li><span class="alternative-fact-label">Portable</span><span class="alternative-fact-value">Yes · no install</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <!-- 02 — How it works -->
     <section class="section engine" id="engine" aria-labelledby="engine-title">
       <div class="container">
@@ -579,7 +727,7 @@
               <span class="faq-mark" aria-hidden="true"></span>
             </summary>
             <div class="faq-answer">
-              <p>Yes. TDM is free software under the MIT License, with no ads, no accounts, no premium tier, and no telemetry. Every feature in the app is available to everyone.</p>
+              <p>Yes. TDM is free software under the MIT License and a free alternative to paid download managers such as Internet Download Manager (IDM). There are no ads, no accounts, no premium tier, and no telemetry — every feature in the app is available to everyone.</p>
             </div>
           </details>
 

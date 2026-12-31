@@ -1,0 +1,24 @@
+{
+  "name": "TDM — Turbo Download Manager",
+  "short_name": "TDM",
+  "description": "Free, open-source IDM alternative and download manager for Windows 10/11 with up to 32 parallel connections, safe resume, and Chrome/Edge browser handoff.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1015",
+  "theme_color": "#0b1015",
+  "icons": [
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

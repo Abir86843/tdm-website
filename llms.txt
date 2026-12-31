@@ -1,0 +1,23 @@
+# TDM — Turbo Download Manager
+
+> Free, open-source Internet Download Manager (IDM) alternative and download manager for Windows 10/11, licensed under MIT with no ads, accounts, or telemetry.
+
+## Main page
+
+- [TDM — Turbo Download Manager](https://abir86843.github.io/tdm-website/): Features, how it works, screenshots, downloads (Setup and Portable), Chrome/Edge extension guide, and FAQ.
+
+## Key facts
+
+- Version: 1.0.0 (Windows 10/11 x64)
+- Price: Free, MIT License
+- Installer: TDM-Setup-1.0.0.exe (122.3 MB)
+- Portable: TDM-Portable-1.0.0.exe (111.3 MB)
+- Up to 32 parallel connections per file; 1-10 concurrent downloads
+- Verified pause/resume (ETag / Last-Modified, If-Range)
+- Browser extension for Chrome and Edge (Manifest V3, unpacked)
+- Not supported: DRM-protected streams, HLS/DASH playlists, torrents
+
+## Links
+
+- [Source and releases](https://github.com/Abir86843/tdm-website)
+- [Sitemap](https://abir86843.github.io/tdm-website/sitemap.xml)
