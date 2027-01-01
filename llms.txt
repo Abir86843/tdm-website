@@ -6,6 +6,16 @@
 
 - [TDM — Turbo Download Manager](https://abir86843.github.io/tdm-website/): Features, how it works, screenshots, downloads (Setup and Portable), Chrome/Edge extension guide, and FAQ.
 
+## Comparisons and guides
+
+- [Download manager comparisons](https://abir86843.github.io/tdm-website/compare/): Hub comparing TDM with Internet Download Manager, Free Download Manager, XDM, Motrix, and JDownloader. Updated January 1, 2027.
+- [TDM vs IDM](https://abir86843.github.io/tdm-website/idm-alternative/): Free, open-source IDM alternative for Windows — feature-by-feature table, where IDM still does more, pricing, and migration steps.
+- [5 IDM alternatives compared](https://abir86843.github.io/tdm-website/idm-alternatives/): TDM, Free Download Manager, XDM, Motrix, and JDownloader compared on price, license, features, and platform.
+- [Free download manager for Windows](https://abir86843.github.io/tdm-website/free-download-manager/): TDM 1.0.0 feature sheet, limitations, and how it differs from the product named Free Download Manager (FDM).
+- [TDM vs Free Download Manager (FDM)](https://abir86843.github.io/tdm-website/tdm-vs-free-download-manager/): Sourced comparison of license, platforms, BitTorrent, media tools, browser integration, and privacy.
+
+All comparison pages are published by TDM Contributors (TDM is our own product), name their sources, and state TDM's limitations. Third-party facts were checked against vendor pages on January 1, 2027.
+
 ## Key facts
 
 - Version: 1.0.0 (Windows 10/11 x64)

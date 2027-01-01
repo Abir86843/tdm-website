@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://abir86843.github.io/tdm-website/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <image:image>
       <image:loc>https://abir86843.github.io/tdm-website/assets/shots/app-main-dark.webp</image:loc>
     </image:image>
@@ -22,5 +22,25 @@
     <image:image>
       <image:loc>https://abir86843.github.io/tdm-website/assets/shots/extension-popup.webp</image:loc>
     </image:image>
+  </url>
+  <url>
+    <loc>https://abir86843.github.io/tdm-website/compare/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://abir86843.github.io/tdm-website/idm-alternative/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://abir86843.github.io/tdm-website/idm-alternatives/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://abir86843.github.io/tdm-website/free-download-manager/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://abir86843.github.io/tdm-website/tdm-vs-free-download-manager/</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
 </urlset>
